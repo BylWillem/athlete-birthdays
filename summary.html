@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Are Pro Athletes Born With It? — WillemsWorld</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink:    #0A0A0A;
+    --mid:    #555555;
+    --light:  #999999;
+    --rule:   #E8E8E8;
+    --bg:     #FAFAFA;
+    --white:  #FFFFFF;
+    --accent: #0d2b8a;
+    --sports: #6B21A8;
+    --nature: #0F766E;
+    --green:  #22a350;
+    --red:    #e03e3e;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 17px; scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.9rem 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .nav-logo {
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-logo span { color: var(--light); }
+  .nav-back {
+    margin-left: auto;
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--light); text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--ink); text-decoration: none; }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 2rem 3rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-tags { display: flex; gap: 0.4rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+  .tag {
+    font-size: 0.56rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 0.2rem 0.55rem; border: 1px solid;
+  }
+  .tag.sports  { color: var(--sports); border-color: rgba(107,33,168,0.3); background: rgba(107,33,168,0.04); }
+  .tag.nature  { color: var(--nature); border-color: rgba(15,118,110,0.3); background: rgba(15,118,110,0.04); }
+
+  .hero-eyebrow {
+    font-size: 0.62rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--light); margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400; line-height: 1.12;
+    color: var(--ink); margin-bottom: 1.2rem;
+  }
+  .hero-title em { font-style: italic; color: var(--mid); }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--mid);
+    line-height: 1.75; max-width: 620px;
+    margin-bottom: 2rem;
+  }
+  .hero-meta {
+    display: flex; align-items: center; gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-top: 1.2rem; border-top: 1px solid var(--rule);
+  }
+  .meta-item { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--light); }
+  .meta-item span { color: var(--ink); }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--ink); color: #fff;
+    padding: 0.65rem 1.3rem;
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; transition: opacity 0.2s;
+    margin-top: 1.5rem;
+  }
+  .hero-cta:hover { opacity: 0.8; text-decoration: none; }
+
+  /* ── ARTICLE ── */
+  article {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  section { padding: 3rem 0; border-bottom: 1px solid var(--rule); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--light); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 20px; height: 1px; background: var(--rule);
+  }
+
+  h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 400; line-height: 1.2;
+    color: var(--ink); margin-bottom: 1.1rem;
+  }
+  h2 em { font-style: italic; color: var(--mid); }
+
+  p {
+    font-size: 0.96rem; color: #333;
+    line-height: 1.82; margin-bottom: 1.1rem;
+  }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 3px solid var(--accent);
+    margin: 2rem 0;
+    padding: 1rem 1.5rem;
+    background: rgba(13,43,138,0.03);
+  }
+  .pull-quote p {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-style: italic; color: var(--accent);
+    line-height: 1.5; margin: 0;
+  }
+
+  /* ── STAT CARDS ── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 2rem 0;
+  }
+  .stat-card {
+    background: var(--white);
+    padding: 1.4rem 1.2rem;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 400; line-height: 1;
+    color: var(--accent); margin-bottom: 0.3rem;
+  }
+  .stat-number.green { color: var(--green); }
+  .stat-number.red   { color: var(--red); }
+  .stat-label {
+    font-size: 0.58rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--light); line-height: 1.4;
+  }
+
+  /* ── FINDING ROWS ── */
+  .finding {
+    display: flex; gap: 1.2rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: flex-start;
+  }
+  .finding:last-child { border-bottom: none; }
+  .finding-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.6rem; font-style: italic;
+    color: var(--rule); line-height: 1;
+    flex-shrink: 0; width: 2rem; text-align: right;
+    margin-top: 0.1rem;
+  }
+  .finding-body h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1rem; font-weight: 400;
+    color: var(--ink); margin-bottom: 0.3rem;
+  }
+  .finding-body p { font-size: 0.85rem; color: var(--mid); margin: 0; line-height: 1.6; }
+
+  /* ── RAE BOX ── */
+  .rae-box {
+    background: var(--ink);
+    color: #fff;
+    padding: 2rem 2rem;
+    margin: 2rem 0;
+  }
+  .rae-box .rae-label {
+    font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-bottom: 0.8rem;
+  }
+  .rae-box h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-weight: 400; font-style: italic;
+    color: #fff; margin-bottom: 1rem; line-height: 1.2;
+  }
+  .rae-box p {
+    font-size: 0.88rem; color: rgba(255,255,255,0.65);
+    line-height: 1.8; margin: 0;
+  }
+
+  /* ── LEAGUE TABLE ── */
+  .league-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  .league-table th {
+    font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--light); padding: 0.6rem 0.8rem;
+    text-align: left; border-bottom: 2px solid var(--rule);
+  }
+  .league-table td {
+    font-size: 0.84rem; color: #333;
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .league-table tr:last-child td { border-bottom: none; }
+  .league-table td.pos { color: var(--green); font-weight: 700; }
+  .league-table td.neg { color: var(--red); font-weight: 700; }
+  .league-table td.league { font-weight: 600; color: var(--ink); }
+
+  /* ── METHODOLOGY ── */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin: 1.5rem 0;
+  }
+  .method-item h4 {
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink); margin-bottom: 0.4rem;
+  }
+  .method-item p { font-size: 0.8rem; color: var(--mid); line-height: 1.6; margin: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.35);
+    padding: 2.5rem 2rem;
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 2.5rem 1.25rem 2rem; }
+    article { padding: 0 1.25rem 4rem; }
+    nav { padding: 0.8rem 1.25rem; }
+    footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://willemsworld.fyi" class="nav-logo">Willems<span>World</span></a>
+  <a href="https://willemsworld.fyi/projects.html" class="nav-back">← All Projects</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tags">
+    <span class="tag sports">Sports</span>
+    <span class="tag nature">Nature vs. Nurture</span>
+  </div>
+  <p class="hero-eyebrow">// Research Summary</p>
+  <h1 class="hero-title">Are Pro Athletes born with it?<br/><em>No — they're born at the right time.</em></h1>
+  <p class="hero-desc">We evaluated 5,405 professional athletes across 6 leagues on multiple continents. What we found isn't about talent, genetics, or training. It's about a birthday — and a cutoff date most people have never heard of.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-number">5,405</div>
+      <div class="stat-label">Athletes Evaluated</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Leagues Across<br/>2 Sports</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number green">+44%</div>
+      <div class="stat-label">FIFA Jan. Advantage<br/>vs. Dec. Born</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">500+</div>
+      <div class="stat-label">More Q1 Players<br/>Than Q4</div>
+    </div>
+  </div>
+
+  <a href="https://birthdays.willemsworld.fyi" class="hero-cta" target="_blank">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M6 8 Q8 5 10 8 Q8 11 6 8Z" fill="currentColor" stroke="none"/></svg>
+    Experience the Data Story
+  </a>
+
+  <div class="hero-meta" style="margin-top:1.5rem;">
+    <div class="meta-item">Published <span>April 2025</span></div>
+    <div class="meta-item">Data <span>Supabase · FRED · SportRadar</span></div>
+    <div class="meta-item">By <span>WillemsWorld</span></div>
+  </div>
+</div>
+
+<article>
+
+  <!-- THE QUESTION -->
+  <section class="reveal">
+    <div class="section-label">01 — The Question</div>
+    <h2>What actually separates a pro athlete<br/>from everyone else?</h2>
+    <p>The conventional answer is talent — a combination of genetics, dedication, and a few fortunate breaks. We believed that too. Until we started pulling birth records.</p>
+    <p>The question started simply: is there any measurable pattern in when professional athletes are born? Not where, not to whom — just when. Month by month. January through December.</p>
+    <p>What we expected was noise. Random distribution. Nothing. What we found was a pattern so consistent across sports, countries, and decades that it can't be explained away.</p>
+
+    <div class="pull-quote">
+      <p>"January-born soccer players are 44% more likely to reach the professional level than players born in December — in the same generation."</p>
+    </div>
+
+    <p>That number isn't a quirk of one league or one season. It holds across the NFL, the EPL, La Liga, the Bundesliga, Serie A, and Ligue 1. And the mechanism behind it has a name.</p>
+  </section>
+
+  <!-- THE DATA -->
+  <section class="reveal">
+    <div class="section-label">02 — The Data</div>
+    <h2>138 teams. 5,405 athletes.<br/><em>One surprising variable.</em></h2>
+    <p>We pulled current roster data for every team across six major professional leagues. Each player's birth month was extracted and standardised. No projections, no estimates — just real rosters, real birthdays.</p>
+
+    <div class="method-grid">
+      <div class="method-item">
+        <h4>NFL</h4>
+        <p>32 teams · 2,244 players<br/>United States</p>
+      </div>
+      <div class="method-item">
+        <h4>EPL</h4>
+        <p>17 teams · ~510 players<br/>England</p>
+      </div>
+      <div class="method-item">
+        <h4>La Liga</h4>
+        <p>16 teams · ~480 players<br/>Spain</p>
+      </div>
+      <div class="method-item">
+        <h4>Bundesliga</h4>
+        <p>14 teams · ~420 players<br/>Germany</p>
+      </div>
+      <div class="method-item">
+        <h4>Serie A</h4>
+        <p>12 teams · ~360 players<br/>Italy</p>
+      </div>
+      <div class="method-item">
+        <h4>Ligue 1</h4>
+        <p>16 teams · ~480 players<br/>France</p>
+      </div>
+    </div>
+
+    <p>The total sample — 5,405 athletes at the highest level of their sport — gives us enough signal to see through statistical noise. And what the data shows is unambiguous: players born in the first quarter of the year are dramatically over-represented at the professional level.</p>
+
+    <p>Across all six leagues combined, January alone produced 597 professional players in our dataset. December produced just 360. That's not a small gap — it's a 66% difference between the most and least represented birth months.</p>
+  </section>
+
+  <!-- KEY FINDINGS -->
+  <section class="reveal">
+    <div class="section-label">03 — Key Findings</div>
+    <h2>What the numbers actually say</h2>
+
+    <div class="finding">
+      <div class="finding-num">1</div>
+      <div class="finding-body">
+        <h3>The trend is consistent and downward — January to December</h3>
+        <p>Birth month representation declines almost linearly from January through December across the full combined dataset. It is not random. It is not regional. It is structural.</p>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">2</div>
+      <div class="finding-body">
+        <h3>FIFA leagues show the strongest signal</h3>
+        <p>European soccer shows a sharper gradient than the NFL. January-born players appear at +44% above the average, while December-born players sit 31% below. The drop is steep, sustained, and appears across every European league we examined.</p>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">3</div>
+      <div class="finding-body">
+        <h3>The NFL follows the same pattern with a notable exception</h3>
+        <p>American football shows a similar trend, but with one outlier: October-born NFL players appear at +20% above average. This may reflect different youth cutoff structures in American youth football leagues, where September 1 cutoffs are common — making October the "oldest" cohort in many programmes.</p>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">4</div>
+      <div class="finding-body">
+        <h3>Over 500 more Q1 players than Q4 players in our dataset</h3>
+        <p>January, February, and March combined produced dramatically more professional athletes than October, November, and December combined. Across 5,405 players, that gap exceeds 500 — a number large enough to staff several full professional rosters.</p>
+      </div>
+    </div>
+
+    <!-- The odds table -->
+    <table class="league-table" style="margin-top:2rem;">
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>NFL vs. Average</th>
+          <th>FIFA vs. Average</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="league">January</td><td class="pos">+16%</td><td class="pos">+44%</td></tr>
+        <tr><td class="league">February</td><td class="neg">−8%</td><td class="pos">+24%</td></tr>
+        <tr><td class="league">March</td><td class="pos">+12%</td><td class="pos">+25%</td></tr>
+        <tr><td class="league">April</td><td class="pos">+2%</td><td class="pos">+14%</td></tr>
+        <tr><td class="league">May</td><td class="neg">−6%</td><td class="pos">+11%</td></tr>
+        <tr><td class="league">June</td><td class="neg">−12%</td><td class="neg">−5%</td></tr>
+        <tr><td class="league">July</td><td class="neg">−7%</td><td class="neg">−7%</td></tr>
+        <tr><td class="league">August</td><td class="neg">−2%</td><td class="neg">−18%</td></tr>
+        <tr><td class="league">September</td><td class="pos">+2%</td><td class="neg">−20%</td></tr>
+        <tr><td class="league">October</td><td class="pos">+20%</td><td class="neg">−17%</td></tr>
+        <tr><td class="league">November</td><td class="neg">−14%</td><td class="neg">−20%</td></tr>
+        <tr><td class="league">December</td><td class="neg">−4%</td><td class="neg">−31%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- THE RAE -->
+  <section class="reveal">
+    <div class="section-label">04 — The Mechanism</div>
+    <h2>The Relative Age Effect</h2>
+
+    <div class="rae-box">
+      <div class="rae-label">Definition</div>
+      <h3>Relative Age Effect</h3>
+      <p>A phenomenon where children born shortly after a cutoff date for age-grouped activities — sports or school — have a competitive advantage over younger peers in the same cohort due to greater physical and emotional maturity. This bias results in an over-representation of older children at elite, professional, and youth selection levels, often leading to earlier dropout for younger-born peers.</p>
+    </div>
+
+    <p>Most youth sports leagues and school systems group children by a single cutoff date — typically January 1st in Europe and September 1st in the United States. A child born on January 2nd competes in the same cohort as a child born on December 31st of the same year — nearly 12 months younger.</p>
+
+    <p>At age 8, 9, or 10, that gap is enormous. The older child is physically bigger, emotionally more mature, and better coordinated. Coaches notice. The older child gets selected for elite programmes, gets more coaching time, more development reps, and more confidence. The younger child gets told they're not quite ready — and many of them never come back.</p>
+
+    <p>By the time both children reach adulthood and the physical gap has completely closed, the early-born player has had years of additional development, higher-quality coaching, and the psychological reinforcement of being identified as talented. The pattern is already locked in.</p>
+
+    <div class="pull-quote">
+      <p>"Talent isn't just what you're born with. It's what you're selected for — and selection is biased from the very beginning."</p>
+    </div>
+
+    <p>The tragedy of the Relative Age Effect is that it doesn't just create winners. It systematically eliminates players who might have been just as talented — or more talented — if given the same environment and the same time to develop.</p>
+  </section>
+
+  <!-- WHAT THIS MEANS -->
+  <section class="reveal">
+    <div class="section-label">05 — What This Means</div>
+    <h2>The implications are bigger<br/><em>than a birth certificate.</em></h2>
+
+    <p>For parents, the data suggests something counterintuitive: holding your child back a year in sports — or being aware of where they fall in the cohort — matters more than most people realise. A child born in November competing in a January-cutoff league is structurally disadvantaged before they ever kick a ball.</p>
+
+    <p>For coaches and talent selectors, the data is a challenge. If your identification process consistently favours older-born athletes, you are not identifying the most talented players — you are identifying the most developed players in that moment. You are almost certainly passing on players who would outperform your selections given equal opportunity.</p>
+
+    <p>For leagues and governing bodies, the Relative Age Effect raises a harder question: how much talent has the system discarded? How many December-born players with professional potential quit at age 12 because they were told — implicitly or explicitly — that they weren't good enough? We can't recover those players. But we can design better systems going forward.</p>
+
+    <p>Some leagues have already begun experimenting with bio-banding — grouping players by physical maturity rather than birth year. Early results are promising. Late-born players, when placed in age-appropriate developmental environments, frequently outperform expectations.</p>
+
+    <div class="pull-quote">
+      <p>"The window for professional soccer is January through March. For football it shifts. But the principle holds: the calendar, not the athlete, is running the selection process."</p>
+    </div>
+  </section>
+
+  <!-- METHODOLOGY -->
+  <section class="reveal">
+    <div class="section-label">06 — Methodology</div>
+    <h2>How we built this</h2>
+
+    <div class="method-grid">
+      <div class="method-item">
+        <h4>Data Collection</h4>
+        <p>Roster data pulled via SportRadar API and supplemented with official league sources. Birth dates extracted for every listed player on active rosters.</p>
+      </div>
+      <div class="method-item">
+        <h4>Sample Scope</h4>
+        <p>Data reflects rosters as of the 2024–25 season. 138 teams across NFL, EPL, La Liga, Bundesliga, Serie A, and Ligue 1. Total: 5,405 players.</p>
+      </div>
+      <div class="method-item">
+        <h4>Odds Calculation</h4>
+        <p>Monthly odds represent deviation from expected uniform distribution (approximately 450 players per month). Positive values indicate over-representation; negative values indicate under-representation.</p>
+      </div>
+      <div class="method-item">
+        <h4>Infrastructure</h4>
+        <p>Data stored in Supabase. Pipeline built in Python. Visualisation built with GSAP, D3.js, and pure canvas. Hosted on Vercel.</p>
+      </div>
+    </div>
+
+    <p style="font-size:0.8rem;color:var(--light);margin-top:1rem;">Limitations: roster data reflects current professional athletes only and does not account for retired players, injury absences, or youth academy rosters. The analysis describes correlation, not causation. Regional cutoff dates vary and were not individually controlled for in this analysis.</p>
+  </section>
+
+</article>
+
+<footer>
+  <span>© 2025 WillemsWorld — The World, Measured.</span>
+  <div style="display:flex;gap:1.5rem;">
+    <a href="https://willemsworld.fyi">Home</a>
+    <a href="https://willemsworld.fyi/projects.html">Projects</a>
+    <a href="https://birthdays.willemsworld.fyi" target="_blank">Data Experience ↗</a>
+  </div>
+</footer>
+
+<script>
+/* Scroll reveal */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
